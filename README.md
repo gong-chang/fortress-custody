@@ -1,71 +1,123 @@
 # Fortress: Enterprise Digital Asset Custody System
 
-![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-green)
+![Web3j](https://img.shields.io/badge/Blockchain-Web3j-blue)
+![Architecture](https://img.shields.io/badge/Architecture-Event--Driven-purple)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
 A production-grade blockchain custody system for monitoring Ethereum deposits (Native ETH & ERC-20) and executing automated asset settlements with enterprise security standards.
 
 ---
 
-## Architecture
+[//]: # ()
+[//]: # (## Architecture)
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                              FORTRESS ARCHITECTURE                               │
-└─────────────────────────────────────────────────────────────────────────────────┘
+[//]: # ()
+[//]: # (```)
 
-                            ┌──────────────────┐
-                            │    Ethereum      │
-                            │   Blockchain     │
-                            └────────┬─────────┘
-                                     │
-                    ┌────────────────┼────────────────┐
-                    │                │                │
-                    ▼                │                ▼
-        ┌───────────────────┐       │      ┌───────────────────┐
-        │   Block Scanner   │       │      │     Sweeper       │
-        │   ─────────────   │       │      │   ───────────     │
-        │ • Batch Fetching  │       │      │ • Balance Check   │
-        │ • Reorg Detection │       │      │ • Gas Estimation  │
-        │ • ERC-20 Decoder  │       │      │ • Nonce Manager   │
-        └─────────┬─────────┘       │      └─────────┬─────────┘
-                  │                 │                │
-                  │                 │                ▼
-                  │                 │      ┌───────────────────┐
-                  │                 │      │    KMS Service    │
-                  │                 │      │   ───────────     │
-                  │                 │      │ • Sign-Only API   │
-                  │                 │      │ • Zero Key Export │
-                  │                 │      └─────────┬─────────┘
-                  │                 │                │
-                  ▼                 │                │
-        ┌───────────────────┐      │                │
-        │     RabbitMQ      │      │                │
-        │   ───────────     │      │                │
-        │ • Deposit Events  │      │                │
-        │ • Topic Routing   │      │                │
-        └─────────┬─────────┘      │                │
-                  │                │                │
-                  ▼                │                │
-        ┌───────────────────┐      │                │
-        │    PostgreSQL     │◄─────┴────────────────┘
-        │   ───────────     │
-        │ • Asset Txns      │
-        │ • Block Pointer   │
-        │ • Nonce Tracker   │
-        └───────────────────┘
+[//]: # (┌─────────────────────────────────────────────────────────────────────────────────┐)
 
-─────────────────────────────────────────────────────────────────────────────────
+[//]: # (│                              FORTRESS ARCHITECTURE                               │)
 
-  INGESTION FLOW (Left):                    SETTLEMENT FLOW (Right):
-  Blockchain → Scanner → MQ → DB            DB → Sweeper → KMS → Blockchain
+[//]: # (└─────────────────────────────────────────────────────────────────────────────────┘)
 
-─────────────────────────────────────────────────────────────────────────────────
-```
+[//]: # ()
+[//]: # (                            ┌──────────────────┐)
 
----
+[//]: # (                            │    Ethereum      │)
+
+[//]: # (                            │   Blockchain     │)
+
+[//]: # (                            └────────┬─────────┘)
+
+[//]: # (                                     │)
+
+[//]: # (                    ┌────────────────┼────────────────┐)
+
+[//]: # (                    │                │                │)
+
+[//]: # (                    ▼                │                ▼)
+
+[//]: # (        ┌───────────────────┐       │      ┌───────────────────┐)
+
+[//]: # (        │   Block Scanner   │       │      │     Sweeper       │)
+
+[//]: # (        │   ─────────────   │       │      │   ───────────     │)
+
+[//]: # (        │ • Batch Fetching  │       │      │ • Balance Check   │)
+
+[//]: # (        │ • Reorg Detection │       │      │ • Gas Estimation  │)
+
+[//]: # (        │ • ERC-20 Decoder  │       │      │ • Nonce Manager   │)
+
+[//]: # (        └─────────┬─────────┘       │      └─────────┬─────────┘)
+
+[//]: # (                  │                 │                │)
+
+[//]: # (                  │                 │                ▼)
+
+[//]: # (                  │                 │      ┌───────────────────┐)
+
+[//]: # (                  │                 │      │    KMS Service    │)
+
+[//]: # (                  │                 │      │   ───────────     │)
+
+[//]: # (                  │                 │      │ • Sign-Only API   │)
+
+[//]: # (                  │                 │      │ • Zero Key Export │)
+
+[//]: # (                  │                 │      └─────────┬─────────┘)
+
+[//]: # (                  │                 │                │)
+
+[//]: # (                  ▼                 │                │)
+
+[//]: # (        ┌───────────────────┐      │                │)
+
+[//]: # (        │     RabbitMQ      │      │                │)
+
+[//]: # (        │   ───────────     │      │                │)
+
+[//]: # (        │ • Deposit Events  │      │                │)
+
+[//]: # (        │ • Topic Routing   │      │                │)
+
+[//]: # (        └─────────┬─────────┘      │                │)
+
+[//]: # (                  │                │                │)
+
+[//]: # (                  ▼                │                │)
+
+[//]: # (        ┌───────────────────┐      │                │)
+
+[//]: # (        │    PostgreSQL     │◄─────┴────────────────┘)
+
+[//]: # (        │   ───────────     │)
+
+[//]: # (        │ • Asset Txns      │)
+
+[//]: # (        │ • Block Pointer   │)
+
+[//]: # (        │ • Nonce Tracker   │)
+
+[//]: # (        └───────────────────┘)
+
+[//]: # ()
+[//]: # (─────────────────────────────────────────────────────────────────────────────────)
+
+[//]: # ()
+[//]: # (  INGESTION FLOW &#40;Left&#41;:                    SETTLEMENT FLOW &#40;Right&#41;:)
+
+[//]: # (  Blockchain → Scanner → MQ → DB            DB → Sweeper → KMS → Blockchain)
+
+[//]: # ()
+[//]: # (─────────────────────────────────────────────────────────────────────────────────)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (---)
 
 ## Key Features
 
@@ -163,41 +215,73 @@ spring.datasource.url=jdbc:h2:mem:fortress
 spring.datasource.url=jdbc:postgresql://localhost:5432/fortress
 ```
 
----
+[//]: # (---)
 
-## Project Structure
+[//]: # ()
+[//]: # (## Project Structure)
 
-```
-src/main/java/com/fortress/
-├── FortressApplication.java          # Entry point
-├── config/
-│   ├── Web3jConfig.java              # Web3j bean configuration
-│   ├── RabbitMQConfig.java           # Message queue setup
-│   └── Resilience4jConfig.java       # Circuit breaker config
-├── domain/
-│   ├── entity/                       # JPA entities
-│   │   ├── CustodyWallet.java
-│   │   ├── AssetTransaction.java
-│   │   ├── BlockPointer.java
-│   │   └── NonceTracker.java
-│   └── repository/                   # Data access layer
-├── scanner/
-│   ├── BlockScannerService.java      # Block polling orchestrator
-│   ├── BlockProcessingService.java   # Transaction processing
-│   ├── Erc20Decoder.java             # ERC-20 log parser
-│   └── ReorgHandler.java             # Chain reorg logic
-├── settlement/
-│   ├── SweeperService.java           # Scheduled asset sweep
-│   ├── GasStationService.java        # EIP-1559 fee calculator
-│   ├── NonceManager.java             # Atomic nonce allocation
-│   └── TransactionBuilder.java       # Raw transaction builder
-├── security/
-│   ├── KmsService.java               # Signing interface
-│   └── MockKmsService.java           # Development HSM mock
-└── messaging/
-    ├── DepositEvent.java             # Event payload
-    └── DepositEventPublisher.java    # RabbitMQ publisher
-```
+[//]: # ()
+[//]: # (```)
+
+[//]: # (src/main/java/com/fortress/)
+
+[//]: # (├── FortressApplication.java          # Entry point)
+
+[//]: # (├── config/)
+
+[//]: # (│   ├── Web3jConfig.java              # Web3j bean configuration)
+
+[//]: # (│   ├── RabbitMQConfig.java           # Message queue setup)
+
+[//]: # (│   └── Resilience4jConfig.java       # Circuit breaker config)
+
+[//]: # (├── domain/)
+
+[//]: # (│   ├── entity/                       # JPA entities)
+
+[//]: # (│   │   ├── CustodyWallet.java)
+
+[//]: # (│   │   ├── AssetTransaction.java)
+
+[//]: # (│   │   ├── BlockPointer.java)
+
+[//]: # (│   │   └── NonceTracker.java)
+
+[//]: # (│   └── repository/                   # Data access layer)
+
+[//]: # (├── scanner/)
+
+[//]: # (│   ├── BlockScannerService.java      # Block polling orchestrator)
+
+[//]: # (│   ├── BlockProcessingService.java   # Transaction processing)
+
+[//]: # (│   ├── Erc20Decoder.java             # ERC-20 log parser)
+
+[//]: # (│   └── ReorgHandler.java             # Chain reorg logic)
+
+[//]: # (├── settlement/)
+
+[//]: # (│   ├── SweeperService.java           # Scheduled asset sweep)
+
+[//]: # (│   ├── GasStationService.java        # EIP-1559 fee calculator)
+
+[//]: # (│   ├── NonceManager.java             # Atomic nonce allocation)
+
+[//]: # (│   └── TransactionBuilder.java       # Raw transaction builder)
+
+[//]: # (├── security/)
+
+[//]: # (│   ├── KmsService.java               # Signing interface)
+
+[//]: # (│   └── MockKmsService.java           # Development HSM mock)
+
+[//]: # (└── messaging/)
+
+[//]: # (    ├── DepositEvent.java             # Event payload)
+
+[//]: # (    └── DepositEventPublisher.java    # RabbitMQ publisher)
+
+[//]: # (```)
 
 ---
 
